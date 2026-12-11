@@ -43,7 +43,21 @@ function ciz(liste) {
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
   else durum("veri", `${liste.length} ilan`);
 }
+function filtrele() {
+  const alan = $("#alan").value;
+  const arama = $("#arama").value.trim().toLocaleLowerCase("tr");
 
+  const sonuclar = ilanlar.filter((ilan) => {
+    const alanUyuyor = alan === "" || ilan.alan === alan;
+    const pozisyon = ilan.pozisyon.toLocaleLowerCase("tr");
+    const firma = ilan.firma.toLocaleLowerCase("tr");
+    const aramaUyuyor = pozisyon.includes(arama) || firma.includes(arama);
+
+    return alanUyuyor && aramaUyuyor;
+  });
+
+  ciz(sonuclar);
+}
 async function baslat() {
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
@@ -55,10 +69,11 @@ async function baslat() {
 
     ilanlar = await yanit.json();
 
-    ciz(ilanlar);
+    filtrele();
   } catch (hata) {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
-
+$("#alan").addEventListener("change", filtrele);
+$("#arama").addEventListener("input", filtrele);
 baslat();
