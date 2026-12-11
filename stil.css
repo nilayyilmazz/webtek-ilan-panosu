@@ -1,0 +1,20 @@
+:root {
+  --ton: 41;
+  --ana: hsl(var(--ton) 60% 35%);
+  --zemin: #fffaf3;
+  --metin: #29231b;
+}
+
+body {
+  background-color: var(--zemin);
+  color: var(--metin);
+}
+
+h1, h2, a {
+  color: var(--ana);
+}
+
+button {
+  background-color: var(--ana);
+  color: white;
+}
