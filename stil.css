@@ -18,3 +18,23 @@ button {
   background-color: var(--ana);
   color: white;
 }
+
+#ilanlar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+
+.kart {
+  padding: 16px;
+  border: 1px solid var(--ana);
+  border-radius: 8px;
+}
+
+@media (min-width: 768px) {
+  #ilanlar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
